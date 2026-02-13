@@ -1,0 +1,468 @@
+
+:root{
+  --paper:#F4F1EC;
+
+  /* “gris metal” para cards grandes */
+  --metal1: rgba(92,92,92,.30);
+  --metal2: rgba(40,40,40,.22);
+
+  --text:#141414;
+  --muted: rgba(20,20,20,.72);
+
+  --stroke: rgba(40,40,40,.18);
+  --accent: #b9aa82; /* arena */
+
+  --radius:18px;
+}
+
+*{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  overflow-x:hidden;
+
+  /* ✅ Fondo */
+  background: url("img/bg.jpg") center/cover fixed no-repeat;
+}
+
+/* ✅ Velo suave (más transparente) */
+body::before{
+  content:"";
+  position: fixed;
+  inset: 0;
+  background: rgba(240, 232, 214, .38);
+  pointer-events:none;
+  z-index:-1;
+}
+
+a{ text-decoration:none; color:inherit; }
+
+/* =====================
+   HEADER
+   ===================== */
+.header{
+  background: linear-gradient(180deg, rgba(20,24,22,.95), rgba(12,14,13,.92));
+  color:#f4f1ea;
+  border-bottom: 1px solid rgba(190,170,120,.35);
+  padding: 18px;
+}
+.header h1,.header p,.header span{ color:#f4f1ea; }
+
+.header__inner{
+  width:100%;
+  margin:0;
+  padding:0 10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.brand{ display:flex; align-items:center; gap:14px; }
+.brand__logo{
+  width:78px; height:78px;
+  border-radius:18px;
+  background: rgba(255,255,255,.12);
+  display:grid; place-items:center;
+  overflow:hidden;
+}
+.brand__img{ width:100%; height:100%; object-fit:contain; display:block; }
+.brand__title{ margin:0; font-size:34px; font-weight:900; }
+.brand__sub{ margin:6px 0 0; opacity:.9; font-size:15px; }
+
+.header__info{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  align-items:flex-end;
+  font-size:13px;
+}
+.info-row{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+}
+.info-row span{ white-space:nowrap; text-align:right; }
+.info-logo{ width:18px; height:18px; object-fit:contain; order:2; margin-left:8px; }
+
+/* =====================
+   LAYOUT
+   ===================== */
+.main{
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px;
+  display:grid;
+  gap:14px;
+}
+.footer{ text-align:center; color: rgba(0,0,0,.55); }
+
+/* =====================
+   CARDS GRANDES (metal)
+   ===================== */
+.card{
+  border-radius: var(--radius);
+  border: 1px solid var(--stroke);
+  background: linear-gradient(180deg, var(--metal1), var(--metal2));
+  box-shadow: 0 18px 40px rgba(0,0,0,.18);
+  backdrop-filter: blur(6px);
+  padding: 18px;
+}
+
+.card h2{
+  margin:0 0 6px;
+  font-size:28px;
+  font-weight:900;
+  color:#121212;
+  text-shadow: 0 1px 0 rgba(255,255,255,.35);
+}
+
+.muted{
+  color: var(--muted);
+  margin:0 0 14px;
+}
+
+/* ✅ Oculta imágenes de referencia dentro de secciones */
+.card--image > img.card__img{ display:none !important; }
+
+/* =====================
+   FORMULARIOS
+   ===================== */
+.field{ margin: 14px 0; }
+label{ display:block; margin-bottom:6px; font-weight:800; }
+
+input, select, textarea{
+  width:100%;
+  padding: 12px;
+  border-radius: 14px;
+  outline:none;
+  background: rgba(255,255,255,.88);
+  color: var(--text);
+  border: 1px solid rgba(40,40,40,.18);
+  font-size: 15px;
+}
+input::placeholder, textarea::placeholder{ color: rgba(80,75,66,.80); }
+input:focus, select:focus, textarea:focus{
+  border-color: rgba(120,105,70,.60);
+  box-shadow: 0 0 0 3px rgba(120,105,70,.22);
+}
+
+.grid2{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:12px;
+}
+
+textarea{
+  min-height: 180px;
+  padding: 14px;
+  line-height: 1.45;
+  font-size: 16px;
+  resize: vertical;
+}
+
+.btn{
+  width:100%;
+  margin-top: 12px;
+  padding: 13px 14px;
+  border:none;
+  border-radius: 16px;
+  cursor:pointer;
+  background: linear-gradient(90deg, #6f6347, #b9aa82);
+  color: #141414;
+  font-weight: 900;
+  transition: filter .12s ease, transform .12s ease;
+}
+.btn:hover{ filter: brightness(1.04); }
+.btn:active{ transform: scale(.98); }
+
+.formHidden{ display:none; }
+
+.hint{
+  margin: 8px 0 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(185,170,130,.14);
+  border: 1px solid rgba(185,170,130,.25);
+  color: #141414;
+  font-size: 13px;
+}
+
+.toast{
+  display:none;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(185,170,130,.14);
+  border: 1px solid rgba(185,170,130,.25);
+  color: #141414;
+  font-weight: 800;
+}
+
+/* ✅ Términos (NO vertical en móvil) */
+.termsRow{
+  width: 100%;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  font-weight:700;
+}
+.termsRow input[type="checkbox"]{
+  flex: 0 0 auto;
+  margin-top: 4px;
+}
+.termsRow span{
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-height: 1.35;
+}
+
+/* =====================
+   3 CARDS DE ARRIBA
+   ===================== */
+.specTitle{
+  margin:0 0 12px;
+  font-size:22px;
+  font-weight:900;
+  color:#141414;
+}
+
+.specGrid{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap:16px;
+}
+
+.specCard{
+  background: rgba(255,255,255,.78);
+  border: 1px solid rgba(40,40,40,.18);
+  border-radius: 18px;
+  box-shadow: 0 12px 26px rgba(0,0,0,.14);
+  overflow:hidden;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.specCard:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(0,0,0,.18);
+}
+
+.specMedia{
+  height: 140px;
+  background: rgba(255,255,255,.92);
+}
+.specMedia img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* ✅ como antes: sin recorte y sin “gigante” */
+  padding: 12px;
+  display:block;
+}
+
+.specCard h3{
+  margin: 12px 14px 6px;
+  font-size: 19px;
+  font-weight: 900;
+  color:#141414;
+}
+.specCard p{
+  margin: 0 14px 14px;
+  color: rgba(20,20,20,.80);
+}
+
+/* Ajuste de scroll (header) */
+#consulta, #tramites, #consultaDatos{ scroll-margin-top: 110px; }
+
+/* =====================
+   FLASH NOTORIO
+   ===================== */
+@keyframes flashFocus{
+  0%{ outline-color: rgba(185,170,130,0); outline-offset: 18px; box-shadow: 0 0 0 0 rgba(185,170,130,0); }
+  35%{ outline-color: rgba(185,170,130,.95); outline-offset: 6px; box-shadow: 0 0 0 14px rgba(185,170,130,.30); }
+  100%{ outline-color: rgba(185,170,130,0); outline-offset: 18px; box-shadow: 0 0 0 0 rgba(185,170,130,0); }
+}
+.sectionFlash{
+  outline: 6px solid rgba(185,170,130,.95);
+  outline-offset: 6px;
+  border-radius: 18px;
+  animation: flashFocus 1200ms ease-out 1;
+}
+
+/* =====================
+   MODAL
+   ===================== */
+.modalHidden{ display:none; }
+.modalShow{
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,.55);
+  display:grid;
+  place-items:center;
+  padding:16px;
+  z-index:9999;
+}
+.modalCard{
+  width:100%;
+  max-width:560px;
+  background: rgba(255,255,255,.92);
+  color:#141414;
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 20px 60px rgba(0,0,0,.45);
+  border:1px solid rgba(40,40,40,.18);
+}
+.modalHeader{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.modalClose{
+  border:1px solid rgba(40,40,40,.18);
+  background: transparent;
+  color: #141414;
+  border-radius:12px;
+  padding:8px 10px;
+  cursor:pointer;
+  font-weight:900;
+}
+.reqList{ margin:12px 0; padding-left:18px; }
+.reqList li{ margin: 10px 0; line-height: 1.5; }
+.modalActions{ display:flex; gap:10px; margin-top:14px; }
+
+/* =====================
+   RESPONSIVE
+   ===================== */
+@media (max-width: 900px){
+  .specGrid{ grid-template-columns: 1fr; }
+  .specMedia{ height: 220px; }
+}
+
+@media (max-width: 700px){
+  .header{ padding: 14px 12px; }
+  .header__inner{ flex-direction:column; align-items:flex-start; gap:12px; padding:0; }
+  .brand__logo{ width:64px; height:64px; border-radius:16px; }
+  .brand__title{ font-size:28px; }
+  .brand__sub{ font-size:14px; margin-top:4px; }
+
+  .header__info{ width:100%; align-items:flex-start; font-size:14px; }
+  .info-row{ width:100%; justify-content:flex-start; gap:10px; }
+  .info-logo{ order:0; margin-left:0; flex:0 0 18px; }
+  .info-row span{ white-space: normal; text-align:left; flex:1; }
+
+  .main{ padding:12px; gap:12px; }
+  .card{ padding:14px; }
+  .card h2{ font-size:24px; }
+  .grid2{ grid-template-columns: 1fr; }
+  input, select, textarea{ font-size:16px; }
+  textarea{ min-height:140px; }
+
+  .modalActions{ flex-direction:column; }
+}
+
+/* ✅ FIX FUERTE: evita texto vertical en "Acepto términos" */
+.termsRow{
+  display:flex !important;
+  align-items:flex-start !important;
+  gap:10px !important;
+
+  width:100% !important;
+  max-width:100% !important;
+
+  /* por si alguna regla global lo cambió */
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+}
+
+.termsRow input{
+  flex: 0 0 auto !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin-top: 4px !important;
+}
+
+.termsRow .termsText{
+  display:block !important;
+  flex: 1 1 auto !important;
+
+  /* CLAVE: deja que ocupe ancho real y envuelva normal */
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: 100% !important;
+
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+
+  /* anti reglas raras */
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  letter-spacing: normal !important;
+}
+
+
+.modalShow{
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,.55);
+  display:grid;
+  place-items:center;
+  padding:16px;
+  z-index:9999;
+}
+
+.modalCard{
+  width:100%;
+  max-width:560px;
+  background: linear-gradient(180deg, rgba(20,24,22,.95), rgba(12,14,13,.92));
+  color:#f4f1ea;
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 20px 60px rgba(0,0,0,.55);
+  border:1px solid rgba(190,170,120,.35);
+}
+
+.modalHeader{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+.modalClose{
+  border:1px solid rgba(190,170,120,.35);
+  background: transparent;
+  color:#f4f1ea;
+  border-radius:12px;
+  padding:8px 10px;
+  cursor:pointer;
+  font-weight:900;
+}
+
+.reqList{ margin:12px 0; padding-left:18px; }
+.reqList li{ margin: 10px 0; line-height: 1.55; }
+
+.modalActions{ display:flex; gap:10px; margin-top:14px; }
+@media (max-width:700px){
+  .modalActions{ flex-direction:column; }
+}
+
+
+.reqList{
+  margin: 12px 0;
+  padding-left: 18px;
+}
+
+.reqList li{
+  margin: 12px 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;  /* ✅ rompe bien en celu */
+  word-break: break-word;
+}
+
+.reqTitle{
+  font-weight: 900;
+  text-decoration: underline;
+}

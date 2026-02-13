@@ -1,0 +1,285 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Estudio Jurídico</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <div class="brand">
+        <div class="brand__logo">
+          <img src="img/logo.png" alt="Logo del Estudio Jurídico" class="brand__img">
+        </div>
+        <div>
+          <h1 class="brand__title">Estudio Jurídico</h1>
+          <p class="brand__sub">Trámites y consultas</p>
+        </div>
+      </div>
+
+      <div class="header__info">
+        <a href="https://www.google.com/maps?q=Moreno+2571" target="_blank" rel="noopener">
+          <div class="info-row">
+            <img src="img/location.png" class="info-logo" alt="Ubicación">
+            <span>Moreno 2571 (PLANTA BAJA)</span>
+          </div>
+        </a>
+
+        <div class="info-row">
+          <img src="img/clock.png" class="info-logo" alt="Horario">
+          <span>9hs–13hs / 17hs–20hs</span>
+        </div>
+
+        <a href="https://wa.me/5493424051137" target="_blank" rel="noopener">
+          <div class="info-row">
+            <img src="img/whatsapp.png" class="info-logo" alt="WhatsApp">
+            <span>3424051137</span>
+          </div>
+        </a>
+
+        <a href="mailto:gonzalomerm@gmail.com?subject=Consulta%20desde%20la%20web">
+          <div class="info-row">
+            <img src="img/mail.png" class="info-logo" alt="Correo">
+            <span>gonzalomerm@gmail.com</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ELEGÍ UNA OPCIÓN -->
+    <section class="card" aria-label="Opciones principales">
+      <h2 class="specTitle">Elegí una opción</h2>
+
+      <div class="specGrid">
+        <article class="specCard" data-target="consulta" tabindex="0" role="button" aria-label="Ir a Solicitar turno">
+          <div class="specMedia">
+            <img src="img/turno.jpg" alt="Solicitá tu turno">
+          </div>
+          <h3>Solicitá tu turno</h3>
+          <p>Elegí una materia y completá tus datos.</p>
+        </article>
+
+        <article class="specCard" data-target="tramites" tabindex="0" role="button" aria-label="Ir a Trámites">
+          <div class="specMedia">
+            <img src="img/tramites.jpg" alt="Trámites">
+          </div>
+          <h3>Trámites</h3>
+          <p>Trámites y reclamos</p>
+        </article>
+
+        <article class="specCard" data-target="consultaDatos" tabindex="0" role="button" aria-label="Ir a Datos">
+          <div class="specMedia">
+            <img src="img/datos.jpg" alt="Consulta">
+          </div>
+          <h3>¿Cuál es tu consulta?</h3>
+          <p>Datos</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 1) CONSULTA -->
+    <section class="card card--image" id="consulta">
+      <img src="img/turno.jpg" alt="Imagen de referencia: solicitar turno" class="card__img">
+
+      <h2>Solicitá tu turno</h2>
+      <p class="muted">Elegí una materia y completá tus datos.</p>
+
+      <div class="field">
+        <label for="materia">Materia</label>
+        <select id="materia">
+          <option value="">Seleccionar…</option>
+        </select>
+        <div class="hint" id="hintMateria"></div>
+      </div>
+
+      <form id="form" class="formHidden">
+        <div class="grid2">
+          <div class="field">
+            <label for="nombre">Nombre y apellido</label>
+            <input id="nombre" type="text" placeholder="Ej: Juan Pérez" required />
+          </div>
+
+          <div class="field">
+            <label for="dni">DNI</label>
+            <input id="dni" type="text" placeholder="Ej: 12345678" required />
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" type="tel" placeholder="Ej: 342 5550000" required />
+          </div>
+
+          <div class="field">
+            <label for="mail">Mail (opcional)</label>
+            <input id="mail" type="email" placeholder="Ej: correo@ejemplo.com" />
+          </div>
+        </div>
+
+        <div class="field">
+          <input id="usuario" type="text" placeholder="Si corresponde" />
+        </div>
+
+        <div class="field">
+          <label for="desc">Descripción breve</label>
+          <textarea id="desc" placeholder="Contá en pocas líneas..." required></textarea>
+        </div>
+
+        <button type="button" class="btn" id="enviar">Enviar consulta por WhatsApp</button>
+        <div class="toast" id="ok">✅ Gracias por tu consulta. ¡La recibimos!</div>
+      </form>
+    </section>
+
+    <!-- 2) TRÁMITES -->
+    <section class="card card--image" id="tramites">
+      <img src="img/tramites.jpg" alt="Imagen de referencia: trámites" class="card__img">
+
+      <h2>¿Qué trámite querés realizar?</h2>
+      <p class="muted">Elegí un trámite y completá los datos.</p>
+
+      <div class="field">
+        <label for="tramite2">Trámite</label>
+        <select id="tramite2">
+          <option value="">Seleccionar…</option>
+        </select>
+
+        <div id="hintTramite2" class="hint"></div>
+        <div id="reqInline" class="hint" style="display:none;"></div>
+      </div>
+
+      <form id="formTramites" class="formHidden">
+        <div class="grid2">
+          <div class="field">
+            <label for="nombre2">Nombre y apellido</label>
+            <input id="nombre2" type="text" placeholder="Ej: Juan Pérez" required />
+          </div>
+
+          <div class="field">
+            <label for="dni2">DNI</label>
+            <input id="dni2" type="text" placeholder="Ej: 12345678" required />
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="tel2">Teléfono</label>
+            <input id="tel2" type="tel" placeholder="Ej: 342 5550000" required />
+          </div>
+
+          <div class="field">
+            <label for="mail2">Mail (opcional)</label>
+            <input id="mail2" type="email" placeholder="Ej: correo@ejemplo.com" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="detalle2">Descripción breve</label>
+          <textarea id="detalle2" placeholder="Contá en pocas líneas..." required></textarea>
+        </div>
+
+        <button type="button" class="btn" id="enviar2">Enviar trámite por WhatsApp</button>
+        <div class="toast" id="ok2">✅ Gracias. ¡Recibimos tu trámite!</div>
+      </form>
+    </section>
+
+    <!-- 3) DATOS -->
+    <section class="card card--image" id="consultaDatos">
+      <img src="img/datos.jpg" alt="Imagen de referencia: datos" class="card__img">
+
+      <h2>¿Cuál es tu consulta?</h2>
+      <p class="muted">Elegí el tipo de consulta y completá tus datos.</p>
+
+      <div class="field">
+        <label for="datosSelect">Datos</label>
+        <select id="datosSelect">
+          <option value="">Seleccionar…</option>
+        </select>
+        <div id="hintDatos" class="hint"></div>
+      </div>
+
+      <form id="formDatos" class="formHidden">
+        <div class="grid2">
+          <div class="field">
+            <label for="nombreDatos">Nombre y apellido</label>
+            <input id="nombreDatos" type="text" placeholder="Ej: Juan Pérez" required />
+          </div>
+
+          <div class="field">
+            <label for="dniDatos">DNI</label>
+            <input id="dniDatos" type="text" placeholder="Ej: 12345678" required />
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="telDatos">Teléfono</label>
+            <input id="telDatos" type="tel" placeholder="Ej: 342 5550000" required />
+          </div>
+
+          <div class="field">
+            <label for="mailDatos">Mail (opcional)</label>
+            <input id="mailDatos" type="email" placeholder="Ej: correo@ejemplo.com" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="detalleDatos">Descripción breve</label>
+          <textarea id="detalleDatos" placeholder="Contá en pocas líneas..." required></textarea>
+        </div>
+
+        <div class="field" style="margin-top:10px;">
+          <!-- ✅ clase para que NO se rompa en móvil -->
+          <label class="termsRow">
+  <input id="aceptoDatos" type="checkbox" />
+  <span class="termsText">
+    Acepto los términos: entiendo que esta consulta puede tener costo, y que me informarán el valor antes de avanzar.
+  </span>
+</label>
+
+        </div>
+
+        <div id="errDatos" class="err" style="display:none;">
+          ⚠️ Tenés que aceptar los términos para continuar.
+        </div>
+
+        <button type="button" class="btn" id="enviarDatos">Enviar por WhatsApp</button>
+        <div class="toast" id="okDatos">✅ Gracias. ¡Recibimos tu consulta!</div>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <small>© <span id="y"></span> Estudio Jurídico</small>
+    </footer>
+  </main>
+
+  <!-- MODAL REQUISITOS (solo Datos → "Requisitos") -->
+  <div id="reqModal" class="modalHidden">
+    <div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="reqTitle">
+      <div class="modalHeader">
+        <h3 id="reqTitle">Requisitos</h3>
+        <button type="button" id="reqClose" class="modalClose" aria-label="Cerrar">✕</button>
+      </div>
+
+      <p class="muted" id="reqSubtitle"></p>
+      <div id="reqContent"></div>
+
+      <div class="modalActions">
+        <button type="button" class="btn" id="reqPrint">Imprimir requisitos</button>
+        <button type="button" class="btn" id="reqContinue">Continuar</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
+
+
